@@ -1,0 +1,54 @@
+{
+  "DEVICE": "cuda",
+  "QUICK_RUN": false,
+  "FOLDS": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "MAGNIFICATIONS": [
+    200,
+    400
+  ],
+  "RUN_LEAKAGE": true,
+  "RUN_BENCHMARK": true,
+  "RUN_FOUNDATION": true,
+  "MODELS": {
+    "Baseline CNN": null,
+    "ResNet-50": "resnet50.a1_in1k",
+    "EfficientNetV2-B0": "tf_efficientnetv2_b0.in1k",
+    "ConvNeXt-T": "convnext_tiny.fb_in22k_ft_in1k",
+    "ViT-S/16": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+    "Swin-T": "swin_tiny_patch4_window7_224.ms_in1k"
+  },
+  "LEAKAGE_MODEL": "EfficientNetV2-B0",
+  "FOUNDATION_MODELS": [
+    "phikon"
+  ],
+  "PRETRAINED": true,
+  "IMG_SHORT": 224,
+  "CROP": 224,
+  "BATCH_SIZE": 32,
+  "EPOCHS": 15,
+  "PATIENCE": 5,
+  "LR_BACKBONE": 0.0001,
+  "LR_HEAD": 0.001,
+  "LR_SCRATCH": 0.001,
+  "WEIGHT_DECAY": 0.05,
+  "LABEL_SMOOTHING": 0.05,
+  "NUM_WORKERS": 2,
+  "SEED": 51432,
+  "N_BOOT": 1000,
+  "CAM_FOLD": 2,
+  "DATA_ROOT": null,
+  "USE_DRIVE": true,
+  "OUT_DIR": "/content/drive/MyDrive/breakhis_benchmark",
+  "LOCAL_OUT_DIR": "/content/breakhis_benchmark",
+  "EXTERNAL_DIR": null,
+  "RUN_DIR": "/content/drive/MyDrive/breakhis_benchmark/runs",
+  "MODEL_DIR": "/content/drive/MyDrive/breakhis_benchmark/models",
+  "FIG_DIR": "/content/drive/MyDrive/breakhis_benchmark/figures",
+  "TAB_DIR": "/content/drive/MyDrive/breakhis_benchmark/tables"
+}

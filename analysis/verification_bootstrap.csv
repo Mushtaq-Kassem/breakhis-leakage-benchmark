@@ -1,0 +1,8 @@
+comparison,metric,estimate (independent),estimate (paper),95% CI (independent),95% CI (paper),p (independent),p (paper),estimate identical
+P1b overlap vs P3 clean (same images),auc,0.046,0.046,"[0.025, 0.072]","[0.025, 0.071]",0.0,0.0,True
+P1b overlap vs P3 clean (same images),ba,0.1039,0.1039,"[0.072, 0.134]","[0.074, 0.135]",0.0,0.0,True
+P2 early stopping vs P3 clean,auc,0.0042,0.0042,"[-0.005, 0.014]","[-0.005, 0.014]",0.356,0.382,True
+P2 early stopping vs P3 clean,ba,0.002,0.002,"[-0.014, 0.015]","[-0.014, 0.014]",0.737,0.746,True
+Phikon vs Baseline CNN,auc,0.0589,0.0589,"[-0.025, 0.144]","[-0.017, 0.139]",0.195,0.166,True
+Phikon vs EfficientNetV2-B0,auc,0.006,0.006,"[-0.044, 0.038]","[-0.040, 0.037]",0.788,0.742,True
+Phikon vs Swin-T,auc,0.0098,0.0098,"[-0.036, 0.044]","[-0.037, 0.044]",0.62,0.632,True

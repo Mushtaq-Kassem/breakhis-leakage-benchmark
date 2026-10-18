@@ -1,0 +1,57 @@
+# How Much Does Data Leakage Inflate Breast Histopathology Classification?
+
+Code, per-image predictions, and analysis scripts for the article
+
+> M. M. Saleh, W. A. M. Ahmed, and M. A. A. Ahmed, "How Much Does Data Leakage Inflate Breast Histopathology Classification? A Patient-Level Benchmark of CNNs, Vision Transformers, and a Pathology Foundation Model on BreakHis," submitted to *IEEE Access*, 2026.
+
+The study trains the same model under four evaluation protocols on the official BreakHis patient-level folds (image-level split, within-patient overlap ablation, test-set model selection, and a clean patient-level protocol), benchmarks seven models under the clean protocol (a CNN trained from scratch, ResNet-50, EfficientNetV2-B0, ConvNeXt-T, ViT-S/16, Swin-T, and the Phikon pathology foundation model with a linear probe), audits the dataset for duplicate images, and validates all models externally on BACH. Every number, table, and figure in the article can be regenerated from the files in this repository.
+
+**Key results (clean protocol unless stated):** the image-level split inflated the AUC from 0.948 to 0.993 and balanced accuracy by 10.0 points; six pretrained models reached AUCs of 0.940-0.954 with no significant difference; on BACH, the AUC fell to 0.657-0.803; identifier 14-13412 consists of two pixel-identical image sets that cross the official partitions in folds 1, 3, and 5.
+
+## Contents
+| Folder | Content |
+|---|---|
+| `notebooks/breakhis_benchmark_pytorch.ipynb` | Complete experiment pipeline (Google Colab, T4 GPU): data loading, all protocols (P1, P1b, P2, P3), training of all models, Phikon probe, Grad-CAM, BACH external validation. Resumable. |
+| `notebooks/breakhis_duplicate_audit.ipynb` | Duplicate and identifier audit (CPU): byte-, pixel- and near-duplicate scan of all 7,909 BreakHis images and pair-by-pair audit of identifier 14-13412. |
+| `notebooks/earlier_pipeline_breast_tumor_detection.ipynb` | The first author's earlier Keras pipeline (fold 2, 200x and 400x) that the benchmark re-evaluates; its network is the baseline CNN. |
+| `results/runs/` | Per-image validation and test predictions of all 55 runs (one CSV per model x protocol x fold; columns include file name, patient identifier, magnification, subtype, label, probability, threshold). `*_history.csv`: training curves. |
+| `results/external/bach_predictions.csv` | Per-image predictions of all models on the 400 BACH images at all four scales. |
+| `results/audit/` | Split accounting (image/patient/class counts of every subset, protocol and fold) and the 14-13412 audit (file names, fold assignments, checksums). `content_scan/` holds the output of the duplicate-audit notebook: `audit_summary.json`, all pixel-identical pairs (`duplicates_exact_pixels.csv`), the confirmed near-duplicate pairs with their fold crossings (`duplicates_near.csv`), and the same-name ductal/lobular comparison for 14-13412 (`audit_14-13412_pairs.csv`). |
+| `results/config.json`, `results/versions.json` | Hyper-parameters, seeds, timm model identifiers; software versions and GPU. |
+| `analysis/analysis.py` | Computes every number in the paper from `results/` (patient-cluster bootstrap that accounts for patients recurring across folds) and writes `numbers.json`. |
+| `analysis/verify_stats.py` | Independent re-implementation (sklearn metrics, loop-based bootstrap) used to verify the key estimates, CIs and p-values; output in `verification_bootstrap.csv`. |
+| `analysis/tables.py`, `analysis/figures.py` | Regenerate all LaTeX tables and figures from `numbers.json`. |
+| `analysis/reconstruct_splits.py` | Rebuilds the exact image membership of every train/validation/test subset from the official `Folds.csv` and `results/runs/`. |
+
+## Reproduce the tables and figures from the saved predictions (no GPU, ~2 min)
+```bash
+pip install numpy pandas scipy scikit-learn matplotlib
+export RES=results NUMBERS=numbers.json PER_RUN=per_run_metrics.csv TABLES=tables FIGS=figs OUT=.
+python analysis/analysis.py        # -> numbers.json, per_run_metrics.csv
+python analysis/tables.py          # -> tables/*.tex (identical to the manuscript tables)
+python analysis/figures.py         # -> figs/*.pdf
+RES=results NUMBERS=numbers.json OUT_CSV=verification.csv python analysis/verify_stats.py   # independent check (~6 min)
+```
+
+## Rebuild the exact splits
+Download BreakHis (Kaggle `ambarish/breakhis`), then
+```bash
+python analysis/reconstruct_splits.py --folds-csv /path/to/Folds.csv --runs results/runs --out splits.csv
+```
+
+## Re-run the experiments
+Open `notebooks/breakhis_benchmark_pytorch.ipynb` in Google Colab with a GPU runtime and select *Run all*
+(about 4-5 GPU hours for the full study; every finished run is saved and skipped on re-run). Seed: 51432.
+
+Data: BreakHis (Spanhol et al., IEEE TBME 2016) and BACH (Aresta et al., Med. Image Anal. 2019, CC BY-NC-ND 4.0) are
+not redistributed here; the notebooks download them from their public sources.
+
+
+## Data
+BreakHis (Spanhol et al., 2016) and BACH (Aresta et al., 2019) are not redistributed here; the notebook downloads them from their public sources.
+
+## Citation
+See `CITATION.cff`. Please cite the article once published.
+
+## License
+Code: MIT License (see `LICENSE`). Predictions and audit files: CC BY 4.0.

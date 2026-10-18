@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article."
+title: "How Much Does Data Leakage Inflate Breast Histopathology Classification? A Patient-Level Benchmark of CNNs, Vision Transformers, and a Pathology Foundation Model on BreakHis"
+authors:
+  - family-names: Saleh
+    given-names: Mushtaq Mahyoob
+    email: mushtaqbme2022@gmail.com
+    affiliation: "Sudan University of Science and Technology; University of Medical Sciences and Technology"
+  - family-names: Ahmed
+    given-names: Waled A. M.
+    affiliation: "Al-Saeeda University"
+  - family-names: Ahmed
+    given-names: Mohamed A. A.
+    affiliation: "Sudan University of Science and Technology"
+repository-code: "https://github.com/Mushtaq-Kassem/breakhis-leakage-benchmark"
+license: MIT
+date-released: 2026-10-18

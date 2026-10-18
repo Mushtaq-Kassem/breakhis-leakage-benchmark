@@ -1,0 +1,29 @@
+{
+  "identifier_14-13412": {
+    "dc_images": 123,
+    "lc_images": 123,
+    "pairs_matched": 121,
+    "unmatched": 4,
+    "byte_identical_pairs": 0,
+    "pixel_identical_pairs": 89,
+    "near_identical_pairs (MAD<=2.0)": 89,
+    "mean_abs_diff_median": 0.0,
+    "mean_abs_diff_max": 30.724020703933746,
+    "max_abs_diff_max": 195
+  },
+  "whole_dataset": {
+    "images": 7909,
+    "byte_duplicate_groups": 0,
+    "pixel_duplicate_groups": 125,
+    "near_duplicate_pairs": 125,
+    "near_pairs_different_identifier": 0,
+    "near_pairs_different_subtype": 123,
+    "near_pairs_different_class": 0,
+    "near_pairs_crossing_official_train_test": 123,
+    "identifiers_involved": [
+      "14-12204",
+      "14-13412"
+    ]
+  },
+  "near_dup_max_mad": 2.0
+}

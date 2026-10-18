@@ -1,0 +1,13 @@
+# analysis of the saved predictions (CPU)
+numpy>=2.1
+pandas>=2.2
+scipy
+scikit-learn>=1.6
+matplotlib
+# experiment notebook (Google Colab GPU); versions used: see results/versions.json
+torch>=2.4
+timm>=1.0
+transformers
+pillow
+kagglehub
+remotezip
