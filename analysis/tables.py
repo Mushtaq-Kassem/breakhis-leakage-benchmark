@@ -1,5 +1,5 @@
 """Write LaTeX table bodies from numbers.json (no hand-typed numbers)."""
-import json, os
+import json, os, re
 import pandas as pd
 
 import os
@@ -69,6 +69,7 @@ for m in order:
     s = SIG[m]
     lines.append(f"{m} & {s['dAUC']:+.3f} & [{s['dAUC_CI'][0]:+.3f}, {s['dAUC_CI'][1]:+.3f}] & {fp(s['p_AUC'])} & "
                  f"{100*s['dBal']:+.1f} & [{100*s['dBal_CI'][0]:+.1f}, {100*s['dBal_CI'][1]:+.1f}] & {fp(s['p_Bal'])} \\\\")
+lines = [re.sub(r"(?<=[\[ ])-(?=\d)", "$-$", l) for l in lines]  # true minus signs
 open(f"{T}/significance.tex", "w").write("\n".join(lines))
 
 # Table: operating point sensitivity + calibration
