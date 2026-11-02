@@ -55,3 +55,19 @@ See `CITATION.cff`. Please cite the article once published.
 
 ## License
 Code: MIT License (see `LICENSE`). Predictions and audit files: CC BY 4.0.
+
+## Screening a dataset for duplicate images (`tools/find_duplicates.py`)
+A standalone, CPU-only script that finds byte-identical, pixel-identical (re-encoded) and near-identical images
+(mean absolute pixel difference <= 2 on a 0-255 scale) and reports pairs that cross a data split or link different
+patients:
+```bash
+python tools/find_duplicates.py --images /path/to/BreaKHis_v1 --splits /path/to/Folds.csv \
+       --group "SOB_[BM]_[A-Z]+-(.+)-\d+-\d+\.\w+$" --out duplicates.csv
+```
+`--splits` also accepts any CSV with columns `name,split`; `--group` takes a regular expression whose first group is
+the subject/patient ID in the file name. Requirements: numpy, pandas, pillow.
+
+## Revision experiments (`notebooks/breakhis_revision_experiments.ipynb`)
+Additional training seeds, external validation of every fold's models, the leakage experiment at 40x/100x, nested
+threshold selection and further pathology foundation models (Phikon-v2, UNI, CONCH). Analysis:
+`analysis/analysis_revision.py` and `analysis/threshold_analysis.py`.
