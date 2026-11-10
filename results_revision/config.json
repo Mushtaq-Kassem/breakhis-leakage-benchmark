@@ -1,0 +1,85 @@
+{
+  "DEVICE": "cuda",
+  "QUICK_RUN": false,
+  "FOLDS": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "MAGNIFICATIONS": [
+    40,
+    100,
+    200,
+    400
+  ],
+  "RUN_LEAKAGE": true,
+  "RUN_BENCHMARK": true,
+  "RUN_FOUNDATION": true,
+  "MODELS": {
+    "Baseline CNN": null,
+    "ResNet-50": "resnet50.a1_in1k",
+    "EfficientNetV2-B0": "tf_efficientnetv2_b0.in1k",
+    "ConvNeXt-T": "convnext_tiny.fb_in22k_ft_in1k",
+    "ViT-S/16": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+    "Swin-T": "swin_tiny_patch4_window7_224.ms_in1k"
+  },
+  "LEAKAGE_MODEL": "EfficientNetV2-B0",
+  "FOUNDATION_MODELS": [
+    "phikon",
+    "phikon_v2",
+    "uni",
+    "conch"
+  ],
+  "PRETRAINED": true,
+  "IMG_SHORT": 224,
+  "CROP": 224,
+  "BATCH_SIZE": 32,
+  "EPOCHS": 15,
+  "PATIENCE": 5,
+  "LR_BACKBONE": 0.0001,
+  "LR_HEAD": 0.001,
+  "LR_SCRATCH": 0.001,
+  "WEIGHT_DECAY": 0.05,
+  "LABEL_SMOOTHING": 0.05,
+  "NUM_WORKERS": 2,
+  "SEED": 51432,
+  "N_BOOT": 1000,
+  "CAM_FOLD": 2,
+  "DATA_ROOT": null,
+  "USE_DRIVE": true,
+  "OUT_DIR": "/content/drive/MyDrive/breakhis_revision",
+  "LOCAL_OUT_DIR": "/content/breakhis_revision",
+  "EXTERNAL_DIR": null,
+  "EXTRA_SEEDS": [
+    11,
+    22
+  ],
+  "MAIN_MAGS": [
+    200,
+    400
+  ],
+  "LOW_MAGS": [
+    40,
+    100
+  ],
+  "LOWMAG_PROTOCOLS": [
+    "image_split",
+    "clean",
+    "patient_overlap"
+  ],
+  "INNER_FOLDS": 3,
+  "INNER_EPOCHS": 12,
+  "RUN_PART": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+  },
+  "RUN_DIR": "/content/drive/MyDrive/breakhis_revision/runs",
+  "MODEL_DIR": "/content/drive/MyDrive/breakhis_revision/models",
+  "FIG_DIR": "/content/drive/MyDrive/breakhis_revision/figures",
+  "TAB_DIR": "/content/drive/MyDrive/breakhis_revision/tables"
+}

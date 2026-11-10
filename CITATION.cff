@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the article."
-title: "How Much Does Data Leakage Inflate Breast Histopathology Classification? A Patient-Level Benchmark of CNNs, Vision Transformers, and a Pathology Foundation Model on BreakHis"
+title: "How Much Does Data Leakage Inflate Breast Histopathology Classification? A Patient-Level Benchmark of CNNs, Vision Transformers, and Pathology Foundation Models on BreakHis"
 authors:
   - family-names: Saleh
     given-names: Mushtaq Mahyoob
