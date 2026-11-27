@@ -6,7 +6,7 @@ Code, per-image predictions, and analysis scripts for the article
 
 The study trains the same model under four evaluation protocols on the official BreakHis patient-level folds (image-level split, within-patient overlap ablation, test-set model selection, and a clean patient-level protocol) at 200x/400x and 40x/100x, benchmarks a CNN trained from scratch, ResNet-50, EfficientNetV2-B0, ConvNeXt-T, ViT-S/16 and Swin-T (three training seeds each) and four pathology foundation models with linear probes (Phikon, Phikon-v2, UNI, CONCH) under the clean protocol, evaluates nested patient-grouped threshold selection, audits the dataset for duplicate images, and validates the models of all folds externally on BACH. Every number, table, and figure in the article can be regenerated from the files in this repository.
 
-**Key results (clean protocol unless stated):** the image-level split inflated the AUC from 0.948 to 0.993 at 200x/400x (3.8 times the seed-to-seed SD) and by 0.075 at 40x/100x; the pretrained networks and foundation models reached AUCs of 0.933-0.958 with no significant difference after Holm correction; on BACH, the mean AUC over all folds fell to 0.59-0.72 for the trained networks, whereas UNI and CONCH retained 0.84 and 0.89; identifier 14-13412 consists of two pixel-identical image sets that cross the official partitions in folds 1, 3, and 5.
+**Key results (clean protocol unless stated):** the image-level split inflated the AUC from 0.948 to 0.993 at 200x/400x (3.8 times the seed-to-seed SD) and by 0.075 at 40x/100x; the pretrained networks and foundation models reached AUCs of 0.933-0.958 with no significant difference after Holm correction; on BACH, the mean AUC over all folds fell to 0.59-0.72 for the trained networks, whereas UNI and CONCH retained 0.84 and 0.89, and recalibrating the operating point on 40 labelled BACH images raised balanced accuracy to 56.5-80.1% but could not recover the lost discrimination; identifier 14-13412 consists of two pixel-identical image sets that cross the official partitions in folds 1, 3, and 5.
 
 ## Contents
 | Folder | Content |
@@ -80,3 +80,10 @@ RES=results REV=results_revision NUMBERS=analysis/numbers.json OUT_DIR=analysis/
 REV=results_revision RES=results OUT_DIR=analysis/revision_outputs python analysis/analysis_revision2.py   # balanced BACH, 40x/100x reference
 ```
 `analysis/nested_fm.py` runs the nested threshold selection of the foundation-model probes on CPU from the embeddings; `analysis/tables_revision.py` builds the revision tables and figure (paths at the top of the file).
+
+### BACH recalibration (sensitivity analysis, Table 16)
+`analysis/bach_recalibration.py` re-estimates the operating point of every BACH model instance on a small labelled calibration subset (20, 40 or 80 images, equal numbers per class, 500 repetitions), either as a Youden threshold or as a single logit offset (prevalence/intercept adjustment), and evaluates the remaining images. It runs on CPU from the saved predictions in `results_revision/external/` and writes `analysis/revision_outputs/bach_recalibration_results.csv`. This analysis was not pre-specified.
+
+```bash
+REV=results_revision OUT_DIR=analysis/revision_outputs python analysis/bach_recalibration.py
+```
