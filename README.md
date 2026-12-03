@@ -2,7 +2,7 @@
 
 Code, per-image predictions, and analysis scripts for the article
 
-> M. M. Saleh, W. A. M. Ahmed, and M. A. A. Ahmed, "How Much Does Data Leakage Inflate Breast Histopathology Classification? A Patient-Level Benchmark of CNNs, Vision Transformers, and Pathology Foundation Models on BreakHis," *IEEE Access*, 2026 (accepted for publication; the DOI will be added here once the article is online).
+> M. M. Saleh, W. A. M. Ahmed, and M. A. A. Ahmed, "How Much Does Data Leakage Inflate Breast Histopathology Classification? A Patient-Level Benchmark of CNNs, Vision Transformers, and Pathology Foundation Models on BreakHis," *IEEE Access*, 2026 doi: 10.1109/ACCESS.2026.3759178 (Early Access).
 
 The study trains the same model under four evaluation protocols on the official BreakHis patient-level folds (image-level split, within-patient overlap ablation, test-set model selection, and a clean patient-level protocol) at 200x/400x and 40x/100x, benchmarks a CNN trained from scratch, ResNet-50, EfficientNetV2-B0, ConvNeXt-T, ViT-S/16 and Swin-T (three training seeds each) and four pathology foundation models with linear probes (Phikon, Phikon-v2, UNI, CONCH) under the clean protocol, evaluates nested patient-grouped threshold selection, audits the dataset for duplicate images, and validates the models of all folds externally on BACH. Every number, table, and figure in the article can be regenerated from the files in this repository.
 
